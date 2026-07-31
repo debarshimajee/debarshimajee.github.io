@@ -1,26 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const links = document.querySelectorAll('nav a');
+    const cards = document.querySelectorAll(".card");
 
-    links.forEach(link => {
+    const observer = new IntersectionObserver((entries) => {
 
-        link.addEventListener("click", function(e) {
+        entries.forEach(entry => {
 
-            e.preventDefault();
+            if(entry.isIntersecting){
 
-            const target = document.querySelector(this.getAttribute("href"));
-
-            if(target){
-
-                target.scrollIntoView({
-
-                    behavior:"smooth"
-
-                });
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
 
             }
 
         });
+
+    });
+
+    cards.forEach(card => {
+
+        card.style.opacity = "0";
+        card.style.transform = "translateY(40px)";
+        card.style.transition = "0.8s";
+
+        observer.observe(card);
 
     });
 
